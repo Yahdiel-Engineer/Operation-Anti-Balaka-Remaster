@@ -1,0 +1,9 @@
+{
+	"id": "chapitre1",
+	"title": "Chapitre 1 — La fuite",
+	"steps": [
+		{ "id": "introduction", "type": "text", "text": "res://data/textes/introduction.json" },
+		{ "id": "village", "type": "zone", "mission": "res://data/missions/village.json" },
+		{ "id": "a_suivre", "type": "text", "text": "res://data/textes/a_suivre.json" }
+	]
+}

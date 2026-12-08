@@ -1,0 +1,28 @@
+# Environnement Python (se recrée avec : python -m venv venv && pip install -r requirements.txt)
+venv/
+__pycache__/
+*.pyc
+
+# Logs générés à chaque lancement du jeu
+game_logs/
+
+# Archives brutes d'assets téléchargées (non utilisées par le jeu)
+resources/Others/
+
+# Moteur Godot et ffmpeg portables (se retéléchargent), à la racine seulement :
+# godot/tools/ (outils du projet) doit, lui, être suivi par git
+/tools/
+
+# Cache d'import généré par l'éditeur Godot
+godot/.godot/
+
+# Enregistrements bruts de voix off (traités vers godot/assets/voix/)
+enregistrements/
+
+# Clé API ElevenLabs : personnelle, ne jamais la publier
+elevenlabs_cle.txt
+
+# Modeles Mixamo (licence : pas de redistribution)
+godot/assets/personnages/**/*.fbx
+godot/assets/personnages/**/*.png
+godot/assets/personnages/**/*.import

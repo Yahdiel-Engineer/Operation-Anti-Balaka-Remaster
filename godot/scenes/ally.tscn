@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ally.gd" id="1_ally"]
+
+[ext_resource type="Script" path="res://scripts/character_model.gd" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_fatigues"]
+albedo_color = Color(0.36, 0.38, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_skin"]
+albedo_color = Color(0.28, 0.18, 0.12, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_beret"]
+albedo_color = Color(0.45, 0.08, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleMesh" id="Mesh_body"]
+material = SubResource("Mat_fatigues")
+radius = 0.3
+height = 1.4
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+material = SubResource("Mat_skin")
+radius = 0.17
+height = 0.34
+
+[sub_resource type="BoxMesh" id="Mesh_beret"]
+material = SubResource("Mat_beret")
+size = Vector3(0.34, 0.08, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh_arm"]
+material = SubResource("Mat_fatigues")
+size = Vector3(0.11, 0.6, 0.11)
+
+[node name="Ally" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_ally")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Placeholder" type="Node3D" parent="Visual"]
+
+[node name="Body" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(0, 0.78, 0)
+mesh = SubResource("Mesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(0, 1.64, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Beret" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(0.03, 1.8, 0)
+mesh = SubResource("Mesh_beret")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(-0.34, 1.05, 0)
+mesh = SubResource("Mesh_arm")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(0.34, 1.05, 0)
+mesh = SubResource("Mesh_arm")
+
+[node name="NameLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.25, 0)
+billboard = 1
+pixel_size = 0.004
+modulate = Color(0.93, 0.66, 0.3, 1)
+outline_size = 10
+font_size = 48
+text = "Capitaine Moussa Mbichi"
+
+[node name="Model" type="Node3D" parent="Visual"]
+script = ExtResource("2_model")
+folder = "res://assets/personnages/moussa"
+model_file = "moussa.fbx"
+animations = {
+"idle": "Idle.fbx",
+"parle": ["Talking.fbx", "Talking (1).fbx"],
+"crie": "Yelling.fbx",
+"colere": "Angry.fbx",
+"decu": "Disappointed.fbx"
+}
+looping = PackedStringArray("idle", "parle", "crie", "colere", "decu")

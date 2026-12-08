@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/character_model.gd" id="1_model"]
+
+[node name="Dancer" type="SubViewportContainer"]
+custom_minimum_size = Vector2(460, 640)
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(460, 640)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport"]
+position = Vector3(0, 1.0, -3.6)
+rotation = Vector3(0, 3.14159, 0)
+fov = 42.0
+
+[node name="Key" type="DirectionalLight3D" parent="SubViewport"]
+rotation = Vector3(-0.6, 2.7, 0)
+light_color = Color(1, 0.72, 0.45, 1)
+light_energy = 1.6
+
+[node name="Rim" type="OmniLight3D" parent="SubViewport"]
+position = Vector3(-1.2, 2.2, 1.4)
+light_color = Color(0.55, 0.6, 1, 1)
+light_energy = 2.0
+omni_range = 5.0
+
+[node name="Model" type="Node3D" parent="SubViewport"]
+script = ExtResource("1_model")
+folder = "res://assets/personnages/revenant"
+model_file = "Thriller Part 1.fbx"
+target_height = 1.85
+animations = {
+"danse": "Thriller Part 1.fbx"
+}
+looping = PackedStringArray("danse")
+autoplay = "danse"

@@ -1,0 +1,54 @@
+{
+	"id": "village",
+	"title": "Le village dévasté",
+	"level": "res://data/levels/village.txt",
+	"armed": false,
+	"start_objective": "Fouiller le village et trouver des survivants",
+	"music": { "explore": "ambiance_village", "combat": "combat" },
+	"characters": {
+		"M": {
+			"name": "Moussa Mbichi",
+			"rank": "Capitaine",
+			"dialogues": [
+				{ "if": "village_termine", "dialogue": "moussa_fin" },
+				{ "if": "revenants_cleared", "dialogue": "moussa_apres_combat" },
+				{ "if": "met_moussa", "dialogue": "moussa_attente" },
+				{ "dialogue": "moussa_rencontre" }
+			]
+		}
+	},
+	"waves": {
+		"revenants": {
+			"marker": "R",
+			"objective": "Vague 1/3 · Éliminer les Revenants ({killed}/{total})",
+			"on_cleared": {
+				"message": "Vague 1 repoussée · Moussa te ravitaille",
+				"resupply": true,
+				"objective": "D'autres arrivent… Prépare-toi",
+				"next_wave": "revenants_2"
+			}
+		},
+		"revenants_2": {
+			"marker": "S",
+			"objective": "Vague 2/3 · Éliminer les Revenants ({killed}/{total})",
+			"stats": { "chase_speed": 3.7 },
+			"on_cleared": {
+				"message": "Vague 2 repoussée · Moussa te ravitaille",
+				"resupply": true,
+				"objective": "Ils sont nombreux… Tiens bon",
+				"next_wave": "revenants_3"
+			}
+		},
+		"revenants_3": {
+			"marker": "U",
+			"objective": "Vague 3/3 · Éliminer les Revenants ({killed}/{total})",
+			"stats": { "chase_speed": 4.0, "max_health": 150, "attack_damage": 18 },
+			"on_cleared": {
+				"message": "Le village est libéré",
+				"set": { "revenants_cleared": true },
+				"objective": "Retourner voir Moussa Mbichi"
+			}
+		}
+	},
+	"end_message": ["ZONE TERMINÉE", "Le village dévasté"]
+}

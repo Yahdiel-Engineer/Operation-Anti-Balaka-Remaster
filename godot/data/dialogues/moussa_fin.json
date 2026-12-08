@@ -1,0 +1,10 @@
+{
+	"start": "repos",
+	"nodes": {
+		"repos": {
+			"speaker": "Moussa Mbichi",
+			"text": "Dors un peu. La route de la jungle sera longue.",
+			"next": "end"
+		}
+	}
+}

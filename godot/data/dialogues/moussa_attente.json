@@ -1,0 +1,11 @@
+{
+	"start": "attente",
+	"nodes": {
+		"attente": {
+			"speaker": "Moussa Mbichi",
+			"anim": "crie",
+			"text": "Ils sont encore là. Je les entends grogner derrière les cases. Garde tes distances : ils frappent fort quand ils t'attrapent.",
+			"next": "end"
+		}
+	}
+}

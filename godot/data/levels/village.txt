@@ -1,0 +1,28 @@
+; Zone 1 — Village dévasté, au crépuscule.
+; Chaque caractère = une case de 2 m × 2 m. Modifie la carte ici :
+; le jeu la reconstruit à chaque lancement. Les lignes qui commencent par « ; » sont ignorées.
+;
+;   #  mur d'enceinte        H  case (maison)       B  case brûlée
+;   T  arbre (manguier)      c  caisse              .  sol
+;   P  départ de Stanley     M  Moussa Mbichi
+;   Revenants (apparaissent après la première discussion avec Moussa) :
+;   R  vague 1 (2)           S  vague 2 (4)         U  vague 3 (6)
+;
+########################
+#..S...T...U...T......U#
+#..HH......B.......HH..#
+#..HH..c...........HH..#
+#.......T.....T.....S..#
+#.....BB.........c.....#
+#.....BB....R.......T..#
+#..T..U.......c........#
+#........HH............#
+#..c.....HH.....BB..R..#
+#..S.............BB....#
+#....T.....M...........#
+#..HH.......HH.....T...#
+#..HH...c...HH.........#
+#...............c...U..#
+#.T....P.......T....S..#
+#...........U.........U#
+########################

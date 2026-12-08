@@ -1,0 +1,16 @@
+{
+	"pages": [
+		{
+			"title": "À l'aube",
+			"music": "intro_savane",
+			"background": "aube",
+			"text": "Stanley et le Capitaine Moussa Mbichi quittent le village et prennent la route du sud.\nQuelque part dans la jungle, Awa Mboko détient les preuves des expériences de Malo."
+		},
+		{
+			"title": "Fin de la démo",
+			"dancer": true,
+			"narration": false,
+			"text": "La suite du Chapitre 1 est en construction.\nMerci d'avoir joué à Opération Anti-Balaka."
+		}
+	]
+}

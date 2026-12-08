@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/revenant.gd" id="1_revenant"]
+
+[ext_resource type="Script" path="res://scripts/character_model.gd" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_uniform"]
+albedo_color = Color(0.3, 0.34, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_skin"]
+albedo_color = Color(0.5, 0.48, 0.44, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_eyes"]
+albedo_color = Color(1, 0.15, 0.05, 1)
+emission_enabled = true
+emission = Color(1, 0.1, 0.02, 1)
+emission_energy_multiplier = 8.0
+
+[sub_resource type="CapsuleMesh" id="Mesh_body"]
+material = SubResource("Mat_uniform")
+radius = 0.3
+height = 1.35
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+material = SubResource("Mat_skin")
+radius = 0.17
+height = 0.34
+
+[sub_resource type="SphereMesh" id="Mesh_eye"]
+material = SubResource("Mat_eyes")
+radius = 0.03
+height = 0.06
+
+[sub_resource type="BoxMesh" id="Mesh_arm"]
+material = SubResource("Mat_uniform")
+size = Vector3(0.11, 0.11, 0.6)
+
+[node name="Revenant" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 15
+script = ExtResource("1_revenant")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Placeholder" type="Node3D" parent="Visual"]
+
+[node name="Body" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(0, 0.75, 0)
+mesh = SubResource("Mesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(0, 1.6, -0.03)
+mesh = SubResource("Mesh_head")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(-0.06, 1.63, -0.17)
+mesh = SubResource("Mesh_eye")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(0.06, 1.63, -0.17)
+mesh = SubResource("Mesh_eye")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(-0.3, 1.25, -0.25)
+mesh = SubResource("Mesh_arm")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Visual/Placeholder"]
+position = Vector3(0.3, 1.25, -0.25)
+mesh = SubResource("Mesh_arm")
+
+[node name="EyeGlow" type="OmniLight3D" parent="Visual"]
+position = Vector3(0, 1.63, -0.3)
+light_color = Color(1, 0.15, 0.05, 1)
+light_energy = 0.6
+omni_range = 1.5
+
+[node name="Model" type="Node3D" parent="Visual"]
+script = ExtResource("2_model")
+folder = "res://assets/personnages/revenant/Not So Scary Zombie Pack"
+model_file = "Warzombie F Pedroso.fbx"
+target_height = 1.85
+animations = {
+"idle": ["zombie idle.fbx", "zombie idle (3).fbx", "zombie scratch idle.fbx"],
+"marche": "walking.fbx",
+"course": "zombie running.fbx",
+"attaque": [{ "file": "zombie punching.fbx" }, { "file": "zombie headbutt.fbx", "speed": 1.4 }, { "file": "zombie attack.fbx", "speed": 1.8 }],
+"touche": ["zombie reaction hit.fbx", "zombie reaction hit (2).fbx"],
+"releve": "zombie stand up.fbx",
+"mort": { "file": "zombie stand up.fbx", "reverse": true, "speed": 1.6 }
+}
+looping = PackedStringArray("idle", "marche", "course")

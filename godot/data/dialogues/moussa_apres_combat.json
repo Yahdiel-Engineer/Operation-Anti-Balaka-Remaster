@@ -1,0 +1,44 @@
+{
+	"start": "retour",
+	"nodes": {
+		"retour": {
+			"speaker": "Moussa Mbichi",
+			"text": "Tu es encore debout… Peu d'hommes peuvent en dire autant.",
+			"next": "laboratoires"
+		},
+		"laboratoires": {
+			"speaker": "Moussa Mbichi",
+			"anim": "colere",
+			"text": "Tu as vu leurs uniformes ? Des soldats de Malo. Tués au combat, puis ramenés. Il a construit des laboratoires quelque part dans la jungle.",
+			"next": "awa"
+		},
+		"awa": {
+			"speaker": "Moussa Mbichi",
+			"text": "Une femme a réussi à pirater ses systèmes : Awa Mboko. Elle sait où sont les laboratoires.",
+			"choices": [
+				{
+					"text": "Où est-elle ?",
+					"next": "jungle"
+				},
+				{
+					"text": "Pourquoi tu m'aides, au juste ?",
+					"next": "pourquoi",
+					"set": { "confiance_moussa": 2 }
+				}
+			]
+		},
+		"jungle": {
+			"speaker": "Moussa Mbichi",
+			"text": "Cachée dans la jungle, au sud. On part à l'aube. Repose-toi, docteur.",
+			"action": "end_zone",
+			"next": "end"
+		},
+		"pourquoi": {
+			"speaker": "Moussa Mbichi",
+			"anim": "decu",
+			"text": "Parce que j'ai obéi trop longtemps. On part à l'aube : Awa Mboko nous attend dans la jungle.",
+			"action": "end_zone",
+			"next": "end"
+		}
+	}
+}

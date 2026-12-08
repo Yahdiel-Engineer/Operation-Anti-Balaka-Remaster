@@ -1,0 +1,47 @@
+{
+	"music": "intro_savane",
+	"pages": [
+		{
+			"title": "République centrafricaine",
+			"music": "intro_savane",
+			"background": "savane",
+			"text": "Au cœur de l'Afrique, un pays de savanes et de forêts, traversé de pistes de terre rouge.\nDepuis des années, il vit au rythme des coups de force et des rébellions. Et ce sont toujours les villages qui paient le prix des ambitions de quelques-uns."
+		},
+		{
+			"title": "Le général Willy Malo",
+			"music": "intro_radio",
+			"background": "radio",
+			"text": "Ancien officier d'élite, il s'est proclamé sauveur de la nation. Chaque soir, sa voix passe à la radio : il promet l'ordre, la paix, la fin des rebelles.\nMais là où ses hommes passent, il ne reste que des cendres."
+		},
+		{
+			"title": "Stanley Ndingbe",
+			"music": "intro_dispensaire",
+			"background": "dispensaire",
+			"text": "Étudiant en médecine, il a quitté la capitale pour soigner les malades d'un petit dispensaire de province. Des fièvres, des blessures, des nuits trop courtes.\nIl croyait que la guerre ne viendrait jamais jusque-là."
+		},
+		{
+			"title": "La nuit de l'attaque",
+			"music": "intro_attaque",
+			"background": "attaque",
+			"text": "Les camions sont arrivés après minuit. Des rafales, des cris, puis le feu.\nCaché dans la réserve de médicaments, Stanley a attendu que les tirs s'éloignent. Puis il a pris une trousse de soins et s'est enfui dans la brousse."
+		},
+		{
+			"title": "La route de brousse",
+			"music": "intro_route",
+			"background": "route",
+			"text": "À l'aube, sur la piste, un camion de Malo finissait de brûler. Autour, des soldats morts, encore en uniforme.\nPuis l'un d'eux a bougé. Un autre s'est relevé. Leurs yeux brillaient d'une lueur qui n'avait plus rien d'humain."
+		},
+		{
+			"title": "Trois jours",
+			"music": "intro_fuite",
+			"background": "fuite",
+			"text": "Depuis, Stanley marche. Il évite les routes, dort caché dans les hautes herbes, boit l'eau des marigots.\nLa nuit, il les entend rôder. Il ne sait plus s'il fuit les hommes de Malo… ou ce qu'ils sont devenus."
+		},
+		{
+			"title": "Chapitre 1 — La fuite",
+			"music": "ambiance_village",
+			"background": "village",
+			"text": "Au troisième jour, Stanley atteint un village au bord de la piste. Une fumée noire monte encore des toits.\nLe silence y est total."
+		}
+	]
+}
